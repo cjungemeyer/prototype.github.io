@@ -111,7 +111,17 @@
             padding: 2rem;
             text-align: center;
             margin-top: 2rem;
-            transition: background-color 0.3s ease;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .drag-drop-area:hover, .drag-drop-area:focus-visible {
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+
+        .drag-drop-area:focus-visible {
+            box-shadow: 0 0 0 2px white, 0 0 0 4px var(--primary-color);
         }
 
         .drag-drop-area.dragover {
@@ -170,7 +180,7 @@
             <button class="filter-btn" data-filter="sepia">Sepia</button>
             <button class="filter-btn" data-filter="invert">Invertiert</button>
         </div>
-        <div class="drag-drop-area" id="dragDropArea">
+        <div class="drag-drop-area" id="dragDropArea" tabindex="0" role="button" aria-label="Bild hochladen">
             <p>Ziehe dein Bild hierher oder klicke, um es auszuwählen</p>
         </div>
         <div class="avatar-selection">
@@ -195,7 +205,7 @@
 
         let currentFilter = 'none';
 
-        uploadBtn.addEventListener('click', () => {
+        function triggerFileSelection() {
             const input = document.createElement('input');
             input.type = 'file';
             input.accept = 'image/*';
@@ -204,6 +214,17 @@
                 handleFileUpload(file);
             };
             input.click();
+        }
+
+        uploadBtn.addEventListener('click', triggerFileSelection);
+
+        dragDropArea.addEventListener('click', triggerFileSelection);
+
+        dragDropArea.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                triggerFileSelection();
+            }
         });
 
         removeBtn.addEventListener('click', () => {
@@ -243,6 +264,7 @@
         });
 
         function handleFileUpload(file) {
+            if (!file) return;
             const reader = new FileReader();
             reader.onload = (e) => {
                 profilePicture.src = e.target.result;
