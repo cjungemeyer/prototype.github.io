@@ -62,6 +62,11 @@
             background-color: #2980b9;
         }
 
+        .btn:focus-visible, .filter-btn:focus-visible, .drag-drop-area:focus-visible {
+            outline: 3px solid var(--secondary-color);
+            outline-offset: 2px;
+        }
+
         .btn-danger {
             background-color: var(--accent-color);
         }
@@ -170,9 +175,10 @@
             <button class="filter-btn" data-filter="sepia">Sepia</button>
             <button class="filter-btn" data-filter="invert">Invertiert</button>
         </div>
-        <div class="drag-drop-area" id="dragDropArea">
+        <div class="drag-drop-area" id="dragDropArea" role="button" tabindex="0" aria-label="Bild hochladen per Drag & Drop oder Klick">
             <p>Ziehe dein Bild hierher oder klicke, um es auszuwählen</p>
         </div>
+        <input type="file" id="hiddenFileInput" accept="image/*" style="display: none;">
         <div class="avatar-selection">
             <img src="/api/placeholder/80/80" alt="Avatar 1" class="avatar-option" data-avatar="avatar1">
             <img src="/api/placeholder/80/80" alt="Avatar 2" class="avatar-option" data-avatar="avatar2">
@@ -190,20 +196,29 @@
         const removeBtn = document.getElementById('removeBtn');
         const progressBar = document.getElementById('progressBar');
         const dragDropArea = document.getElementById('dragDropArea');
+        const hiddenFileInput = document.getElementById('hiddenFileInput');
         const avatarOptions = document.querySelectorAll('.avatar-option');
         const filterBtns = document.querySelectorAll('.filter-btn');
 
         let currentFilter = 'none';
 
-        uploadBtn.addEventListener('click', () => {
-            const input = document.createElement('input');
-            input.type = 'file';
-            input.accept = 'image/*';
-            input.onchange = (e) => {
-                const file = e.target.files[0];
-                handleFileUpload(file);
-            };
-            input.click();
+        function triggerUpload() {
+            hiddenFileInput.click();
+        }
+
+        hiddenFileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) handleFileUpload(file);
+        });
+
+        uploadBtn.addEventListener('click', triggerUpload);
+
+        dragDropArea.addEventListener('click', triggerUpload);
+        dragDropArea.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                triggerUpload();
+            }
         });
 
         removeBtn.addEventListener('click', () => {
