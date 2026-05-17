@@ -1,0 +1,3 @@
+## 2025-05-22 - Centralized Upload & Keyboard Accessibility
+**Learning:** In a vanilla JS environment, using a single hidden `<input type="file">` centralizes validation and file handling logic. Custom interactive elements like drag-and-drop areas or image avatars must have `role="button"`, `tabindex="0"`, and `keydown` listeners (Enter/Space) with `event.preventDefault()` for Space to prevent page scroll.
+**Action:** Always check if UI text promises clickability (e.g., "click to select") and ensure a corresponding `click` listener exists. Use a helper function like `triggerUpload()` to unify multiple upload entry points.
