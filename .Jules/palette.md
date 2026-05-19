@@ -1,0 +1,3 @@
+## 2024-05-19 - Accessible Custom Interactive Elements
+**Learning:** Custom interactive elements (like drag-and-drop areas or image-based buttons) must have `role="button"`, `tabindex="0"`, and `aria-label` to be accessible. They also need `keydown` listeners for 'Enter' and 'Space' to match native button behavior. A centralized hidden file input and a `triggerUpload` helper function simplify managing multiple upload entry points.
+**Action:** Use `role="button"`, `tabindex="0"`, and `handleKeydown` (preventing default for 'Space') for all custom interactive elements. Implement a centralized `#hiddenFileInput` and `triggerUpload()` for image management.
