@@ -1,0 +1,3 @@
+## 2024-05-20 - [Accessibility and Keyboard Navigation for Custom Interactive Elements]
+**Learning:** Custom interactive elements like drag-and-drop areas or image-based selectors often lack native accessibility features. Users expect these to be keyboard-navigable and actionable via Enter/Space, especially when the UI text explicitly invites interaction ("click here").
+**Action:** Always add `tabindex="0"`, `role="button"`, and appropriate `aria-label` to custom interactive elements. Implement `keydown` listeners for Enter and Space (with `preventDefault()` for Space) to mirror click behavior. Use `:focus-visible` to provide clear visual feedback for keyboard users while maintaining a clean look for mouse users.
