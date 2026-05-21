@@ -1,0 +1,3 @@
+## 2025-05-15 - [A11y/UX for Custom Interactive Elements]
+**Learning:** Custom interactive elements like drag-and-drop areas and image avatars often lack keyboard accessibility and clear focus indicators. When a UI element promises interaction via text (e.g., "click to select"), it must have a click listener and be focusable.
+**Action:** Always add `tabindex="0"`, `role="button"`, and `aria-label` to custom interactive elements. Implement keyboard listeners for Enter and Space (with `preventDefault` for Space) and add `:focus-visible` styles to ensure visual feedback during keyboard navigation.
