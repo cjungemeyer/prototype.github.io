@@ -1,0 +1,3 @@
+## 2025-05-14 - [Accessibility & Interaction Fixes for Profile Manager]
+**Learning:** Custom interactive elements (like the drag-and-drop area and avatar images) lacked basic accessibility features: they were not keyboard-focusable, had no ARIA roles, and didn't handle keyboard events. Additionally, UI text promised "click to select" but lacked a click handler.
+**Action:** Always verify that custom components have `tabindex="0"`, appropriate `role`, and ARIA labels. Implement a centralized `handleKeyboardInteraction` utility for Enter/Space keys to ensure consistent behavior. Ensure promised interactions (clicks) are actually implemented.
