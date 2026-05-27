@@ -1,0 +1,3 @@
+## 2024-05-27 - Centralized File Selection & Keyboard Accessibility
+**Learning:** Custom interactive elements (like drag-and-drop areas or image avatars) require explicit `role="button"`, `tabindex="0"`, and keyboard listeners for Enter/Space to be accessible. A hidden file input is an effective way to centralize file selection logic across multiple UI triggers.
+**Action:** Always add `role="button"` and `tabindex="0"` to custom interactive containers. Use `event.preventDefault()` for Space key to prevent scrolling. Reset hidden file input value to empty string on file removal to allow re-uploading the same file.
