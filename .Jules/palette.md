@@ -1,0 +1,3 @@
+## 2024-06-05 - Standardizing Keyboard Accessibility for Custom Interactive Elements
+**Learning:** Custom interactive elements like the drag-and-drop area and avatar images lacked keyboard support, making them inaccessible to screen reader and keyboard users. Using `tabindex="0"` and `role="button"` is necessary but not sufficient; they also require a `keydown` listener to handle Enter and Space keys.
+**Action:** Always implement a `handleKeyboardInteraction` utility to normalize Enter/Space handling and apply `:focus-visible` styles to ensure clear, non-intrusive focus indicators for all custom interactive components.
