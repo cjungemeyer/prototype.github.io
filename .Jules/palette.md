@@ -1,0 +1,3 @@
+## 2025-05-15 - Global Focus Visibility and Keyboard Interactivity
+**Learning:** In projects with custom interactive elements (like the drag-and-drop area or avatar images in this repo), implementing `:focus-visible` alongside `tabindex="0"` and keyboard listeners (Enter/Space) is essential for a consistent and accessible user experience. The `:focus-visible` pseudo-class avoids showing focus rings to mouse users while ensuring they are visible to keyboard users.
+**Action:** Always include a global `:focus-visible` style and ensure custom buttons/interactive areas handle both Click and Keyboard events (Enter/Space) with `event.preventDefault()` for Space to avoid scrolling.
