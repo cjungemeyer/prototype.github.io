@@ -1,0 +1,3 @@
+## 2025-05-14 - Accessible Custom Interactive Elements
+**Learning:** Custom interactive elements (like `div` for drag-and-drop or `img` for selection) are invisible to keyboard and screen reader users unless explicitly given `tabindex="0"`, `role="button"`, and appropriate event listeners for both `click` and keyboard (`Enter`/`Space`). A global `:focus-visible` style ensures these elements have a clear focus indicator only when navigated via keyboard.
+**Action:** Always apply `tabindex="0"`, `role="button"`, and a keyboard event handler to non-native interactive elements. Implement `:focus-visible` to provide accessible focus rings.
