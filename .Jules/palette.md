@@ -1,0 +1,3 @@
+## 2025-05-15 - Global Focus Indicators and Custom Button Patterns
+**Learning:** In projects using custom interactive elements (divs as buttons, clickable images), a global `:focus-visible` rule combined with a standardized keyboard interaction helper ensures consistent accessibility with minimal code overhead. Users expect Enter and Space to trigger actions, but Space must also prevent default scroll behavior.
+**Action:** Apply a global `:focus-visible` outline (3px solid primary, 2px offset) and use a `handleKeyboardInteraction` utility to manage Enter/Space triggers for all non-semantic buttons.
