@@ -141,6 +141,11 @@
             color: #fff;
         }
 
+        :focus-visible {
+            outline: 3px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
         @media (max-width: 600px) {
             .container {
                 padding: 1rem;
@@ -165,23 +170,24 @@
             <div class="progress-bar" id="progressBar"></div>
         </div>
         <div class="filters">
-            <button class="filter-btn" data-filter="none">Normal</button>
-            <button class="filter-btn" data-filter="grayscale">Graustufen</button>
-            <button class="filter-btn" data-filter="sepia">Sepia</button>
-            <button class="filter-btn" data-filter="invert">Invertiert</button>
+            <button class="filter-btn" data-filter="none" aria-pressed="true">Normal</button>
+            <button class="filter-btn" data-filter="grayscale" aria-pressed="false">Graustufen</button>
+            <button class="filter-btn" data-filter="sepia" aria-pressed="false">Sepia</button>
+            <button class="filter-btn" data-filter="invert" aria-pressed="false">Invertiert</button>
         </div>
-        <div class="drag-drop-area" id="dragDropArea">
+        <div class="drag-drop-area" id="dragDropArea" role="button" tabindex="0" aria-label="Bild hochladen">
             <p>Ziehe dein Bild hierher oder klicke, um es auszuwählen</p>
         </div>
         <div class="avatar-selection">
-            <img src="/api/placeholder/80/80" alt="Avatar 1" class="avatar-option" data-avatar="avatar1">
-            <img src="/api/placeholder/80/80" alt="Avatar 2" class="avatar-option" data-avatar="avatar2">
-            <img src="/api/placeholder/80/80" alt="Avatar 3" class="avatar-option" data-avatar="avatar3">
-            <img src="/api/placeholder/80/80" alt="Avatar 4" class="avatar-option" data-avatar="avatar4">
+            <img src="/api/placeholder/80/80" alt="Avatar 1" class="avatar-option" data-avatar="avatar1" role="button" tabindex="0" aria-label="Wähle Avatar 1">
+            <img src="/api/placeholder/80/80" alt="Avatar 2" class="avatar-option" data-avatar="avatar2" role="button" tabindex="0" aria-label="Wähle Avatar 2">
+            <img src="/api/placeholder/80/80" alt="Avatar 3" class="avatar-option" data-avatar="avatar3" role="button" tabindex="0" aria-label="Wähle Avatar 3">
+            <img src="/api/placeholder/80/80" alt="Avatar 4" class="avatar-option" data-avatar="avatar4" role="button" tabindex="0" aria-label="Wähle Avatar 4">
         </div>
-        <div>
-            <a href="/prototype.github.io/papagei-shooter.html">Zum tollen Papagei Shooter</a>
+        <div style="text-align: center; margin-top: 1rem;">
+            <a href="./papagei-shooter.html" class="btn" style="text-decoration: none; display: inline-block;">Zum tollen Papagei Shooter</a>
         </div>
+        <input type="file" id="hiddenFileInput" style="display: none;" accept="image/*">
     </div>
 
     <script>
@@ -192,24 +198,40 @@
         const dragDropArea = document.getElementById('dragDropArea');
         const avatarOptions = document.querySelectorAll('.avatar-option');
         const filterBtns = document.querySelectorAll('.filter-btn');
+        const hiddenFileInput = document.getElementById('hiddenFileInput');
 
         let currentFilter = 'none';
 
-        uploadBtn.addEventListener('click', () => {
-            const input = document.createElement('input');
-            input.type = 'file';
-            input.accept = 'image/*';
-            input.onchange = (e) => {
-                const file = e.target.files[0];
+        function triggerUpload() {
+            hiddenFileInput.click();
+        }
+
+        function handleKeyboardInteraction(event, callback) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                if (event.key === ' ') {
+                    event.preventDefault();
+                }
+                callback();
+            }
+        }
+
+        hiddenFileInput.onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) {
                 handleFileUpload(file);
-            };
-            input.click();
-        });
+                hiddenFileInput.value = ''; // Reset so the same file can be uploaded again
+            }
+        };
+
+        uploadBtn.addEventListener('click', triggerUpload);
 
         removeBtn.addEventListener('click', () => {
             profilePicture.src = '/api/placeholder/200/200';
             progressBar.style.width = '0';
         });
+
+        dragDropArea.addEventListener('click', triggerUpload);
+        dragDropArea.addEventListener('keydown', (e) => handleKeyboardInteraction(e, triggerUpload));
 
         dragDropArea.addEventListener('dragover', (e) => {
             e.preventDefault();
@@ -224,22 +246,30 @@
             e.preventDefault();
             dragDropArea.classList.remove('dragover');
             const file = e.dataTransfer.files[0];
-            handleFileUpload(file);
+            if (file) handleFileUpload(file);
         });
 
         avatarOptions.forEach(avatar => {
-            avatar.addEventListener('click', () => {
+            const selectAvatar = () => {
                 profilePicture.src = avatar.src;
-            });
+            };
+            avatar.addEventListener('click', selectAvatar);
+            avatar.addEventListener('keydown', (e) => handleKeyboardInteraction(e, selectAvatar));
         });
 
         filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
+            const selectFilter = () => {
                 currentFilter = btn.dataset.filter;
                 applyFilter();
-                filterBtns.forEach(b => b.classList.remove('active'));
+                filterBtns.forEach(b => {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-pressed', 'false');
+                });
                 btn.classList.add('active');
-            });
+                btn.setAttribute('aria-pressed', 'true');
+            };
+            btn.addEventListener('click', selectFilter);
+            // Native buttons handle Enter/Space automatically, no need for custom keydown listener
         });
 
         function handleFileUpload(file) {
