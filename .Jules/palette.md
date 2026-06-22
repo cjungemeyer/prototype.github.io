@@ -1,0 +1,3 @@
+## 2025-05-15 - Improving Accessibility for Custom Interactive Elements
+**Learning:** Custom interactive elements (like `div` drag-drop areas and `img` avatar options) were not keyboard-accessible, lacking `tabindex`, `role="button"`, and keyboard event listeners. Additionally, the lack of `:focus-visible` styles made it difficult for keyboard users to navigate.
+**Action:** Always add `tabindex="0"`, `role="button"`, and appropriate `aria-label` to custom interactive elements. Implement a standardized `handleKeyboardInteraction` helper for Enter/Space keys and use `:focus-visible` for clear focus indicators.
