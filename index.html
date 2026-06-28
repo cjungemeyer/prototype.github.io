@@ -45,6 +45,12 @@
             margin: 0 auto 1rem;
             display: block;
             border: 4px solid var(--primary-color);
+            transition: filter 0.3s ease;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--primary-color);
+            outline-offset: 2px;
         }
 
         .btn {
@@ -165,22 +171,22 @@
             <div class="progress-bar" id="progressBar"></div>
         </div>
         <div class="filters">
-            <button class="filter-btn" data-filter="none">Normal</button>
-            <button class="filter-btn" data-filter="grayscale">Graustufen</button>
-            <button class="filter-btn" data-filter="sepia">Sepia</button>
-            <button class="filter-btn" data-filter="invert">Invertiert</button>
+            <button class="filter-btn active" data-filter="none" aria-pressed="true">Normal</button>
+            <button class="filter-btn" data-filter="grayscale" aria-pressed="false">Graustufen</button>
+            <button class="filter-btn" data-filter="sepia" aria-pressed="false">Sepia</button>
+            <button class="filter-btn" data-filter="invert" aria-pressed="false">Invertiert</button>
         </div>
-        <div class="drag-drop-area" id="dragDropArea">
+        <div class="drag-drop-area" id="dragDropArea" tabindex="0" role="button" aria-label="Bild hochladen">
             <p>Ziehe dein Bild hierher oder klicke, um es auszuwählen</p>
         </div>
         <div class="avatar-selection">
-            <img src="/api/placeholder/80/80" alt="Avatar 1" class="avatar-option" data-avatar="avatar1">
-            <img src="/api/placeholder/80/80" alt="Avatar 2" class="avatar-option" data-avatar="avatar2">
-            <img src="/api/placeholder/80/80" alt="Avatar 3" class="avatar-option" data-avatar="avatar3">
-            <img src="/api/placeholder/80/80" alt="Avatar 4" class="avatar-option" data-avatar="avatar4">
+            <img src="/api/placeholder/80/80" alt="Avatar 1" class="avatar-option" data-avatar="avatar1" tabindex="0" role="button" aria-label="Wähle Avatar 1">
+            <img src="/api/placeholder/80/80" alt="Avatar 2" class="avatar-option" data-avatar="avatar2" tabindex="0" role="button" aria-label="Wähle Avatar 2">
+            <img src="/api/placeholder/80/80" alt="Avatar 3" class="avatar-option" data-avatar="avatar3" tabindex="0" role="button" aria-label="Wähle Avatar 3">
+            <img src="/api/placeholder/80/80" alt="Avatar 4" class="avatar-option" data-avatar="avatar4" tabindex="0" role="button" aria-label="Wähle Avatar 4">
         </div>
-        <div>
-            <a href="/prototype.github.io/papagei-shooter.html">Zum tollen Papagei Shooter</a>
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="papagei-shooter.html" class="btn" style="text-decoration: none;">Zum tollen Papagei Shooter</a>
         </div>
     </div>
 
@@ -220,6 +226,10 @@
             dragDropArea.classList.remove('dragover');
         });
 
+        dragDropArea.addEventListener('click', () => {
+            uploadBtn.click();
+        });
+
         dragDropArea.addEventListener('drop', (e) => {
             e.preventDefault();
             dragDropArea.classList.remove('dragover');
@@ -227,18 +237,35 @@
             handleFileUpload(file);
         });
 
+        function handleKeyboardInteraction(event, action) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                action();
+            }
+        }
+
+        dragDropArea.addEventListener('keydown', (e) => {
+            handleKeyboardInteraction(e, () => uploadBtn.click());
+        });
+
         avatarOptions.forEach(avatar => {
-            avatar.addEventListener('click', () => {
+            const selectAvatar = () => {
                 profilePicture.src = avatar.src;
-            });
+            };
+            avatar.addEventListener('click', selectAvatar);
+            avatar.addEventListener('keydown', (e) => handleKeyboardInteraction(e, selectAvatar));
         });
 
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 currentFilter = btn.dataset.filter;
                 applyFilter();
-                filterBtns.forEach(b => b.classList.remove('active'));
+                filterBtns.forEach(b => {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-pressed', 'false');
+                });
                 btn.classList.add('active');
+                btn.setAttribute('aria-pressed', 'true');
             });
         });
 
