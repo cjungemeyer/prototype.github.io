@@ -1,0 +1,3 @@
+## 2025-05-22 - Improved Keyboard Accessibility for Custom UI Components
+**Learning:** Custom interactive elements like the drag-and-drop area and avatar image options lacked keyboard focus and activation support, making them inaccessible to non-mouse users. Additionally, UI text promising interaction ("klicke, um es auszuwählen") must be backed by actual click listeners on the container.
+**Action:** Apply `tabindex="0"`, `role="button"`, and `aria-label` to custom interactive divs/images. Implement a standard keyboard handler for 'Enter' and ' ' (Space) keys, and ensure promised interactions (like clicking a drag-drop zone) are fully functional.
