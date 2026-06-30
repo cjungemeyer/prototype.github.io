@@ -151,6 +151,11 @@
                 height: 150px;
             }
         }
+
+        *:focus-visible {
+            outline: 3px solid var(--primary-color);
+            outline-offset: 2px;
+        }
     </style>
 </head>
 <body>
@@ -170,18 +175,19 @@
             <button class="filter-btn" data-filter="sepia">Sepia</button>
             <button class="filter-btn" data-filter="invert">Invertiert</button>
         </div>
-        <div class="drag-drop-area" id="dragDropArea">
+        <div class="drag-drop-area" id="dragDropArea" tabindex="0" role="button" aria-label="Bild hochladen">
             <p>Ziehe dein Bild hierher oder klicke, um es auszuwählen</p>
         </div>
         <div class="avatar-selection">
-            <img src="/api/placeholder/80/80" alt="Avatar 1" class="avatar-option" data-avatar="avatar1">
-            <img src="/api/placeholder/80/80" alt="Avatar 2" class="avatar-option" data-avatar="avatar2">
-            <img src="/api/placeholder/80/80" alt="Avatar 3" class="avatar-option" data-avatar="avatar3">
-            <img src="/api/placeholder/80/80" alt="Avatar 4" class="avatar-option" data-avatar="avatar4">
+            <img src="/api/placeholder/80/80" alt="Avatar 1" class="avatar-option" data-avatar="avatar1" tabindex="0" role="button" aria-label="Wähle Avatar 1">
+            <img src="/api/placeholder/80/80" alt="Avatar 2" class="avatar-option" data-avatar="avatar2" tabindex="0" role="button" aria-label="Wähle Avatar 2">
+            <img src="/api/placeholder/80/80" alt="Avatar 3" class="avatar-option" data-avatar="avatar3" tabindex="0" role="button" aria-label="Wähle Avatar 3">
+            <img src="/api/placeholder/80/80" alt="Avatar 4" class="avatar-option" data-avatar="avatar4" tabindex="0" role="button" aria-label="Wähle Avatar 4">
         </div>
         <div>
-            <a href="/prototype.github.io/papagei-shooter.html">Zum tollen Papagei Shooter</a>
+            <a href="papagei-shooter.html">Zum tollen Papagei Shooter</a>
         </div>
+        <input type="file" id="hiddenFileInput" accept="image/*" style="display: none;">
     </div>
 
     <script>
@@ -192,18 +198,31 @@
         const dragDropArea = document.getElementById('dragDropArea');
         const avatarOptions = document.querySelectorAll('.avatar-option');
         const filterBtns = document.querySelectorAll('.filter-btn');
+        const hiddenFileInput = document.getElementById('hiddenFileInput');
 
         let currentFilter = 'none';
 
-        uploadBtn.addEventListener('click', () => {
-            const input = document.createElement('input');
-            input.type = 'file';
-            input.accept = 'image/*';
-            input.onchange = (e) => {
-                const file = e.target.files[0];
+        function triggerUpload() {
+            hiddenFileInput.click();
+        }
+
+        function handleKeyboardInteraction(event, action) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                action();
+            }
+        }
+
+        uploadBtn.addEventListener('click', triggerUpload);
+        dragDropArea.addEventListener('click', triggerUpload);
+
+        hiddenFileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
                 handleFileUpload(file);
-            };
-            input.click();
+                // Reset value so same file can be uploaded again if removed
+                hiddenFileInput.value = '';
+            }
         });
 
         removeBtn.addEventListener('click', () => {
@@ -227,9 +246,18 @@
             handleFileUpload(file);
         });
 
+        dragDropArea.addEventListener('keydown', (e) => {
+            handleKeyboardInteraction(e, triggerUpload);
+        });
+
         avatarOptions.forEach(avatar => {
             avatar.addEventListener('click', () => {
                 profilePicture.src = avatar.src;
+            });
+            avatar.addEventListener('keydown', (e) => {
+                handleKeyboardInteraction(e, () => {
+                    profilePicture.src = avatar.src;
+                });
             });
         });
 
