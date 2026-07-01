@@ -1,0 +1,3 @@
+## 2026-07-01 - Standardizing Custom Interactive Elements for Accessibility
+**Learning:** Custom interactive elements (like drag-and-drop areas or image-based buttons) often promise interactivity through text (e.g., "click here") but lack the necessary event listeners for both click and keyboard interaction. Centralizing logic (like file selection) via a hidden input and using a helper for keyboard events (Enter/Space) ensures a consistent and accessible experience.
+**Action:** Always provide `role="button"`, `tabindex="0"`, and `keydown` listeners (handling both Enter and Space with `preventDefault`) for custom interactive elements. Centralize complex interactions (like file selection) to avoid duplicating logic across different UI triggers.
