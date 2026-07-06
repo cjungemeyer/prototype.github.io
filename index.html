@@ -112,6 +112,7 @@
             text-align: center;
             margin-top: 2rem;
             transition: background-color 0.3s ease;
+            cursor: pointer;
         }
 
         .drag-drop-area.dragover {
@@ -139,6 +140,11 @@
         .filter-btn:hover, .filter-btn.active {
             background-color: var(--primary-color);
             color: #fff;
+        }
+
+        *:focus-visible {
+            outline: 3px solid var(--primary-color);
+            outline-offset: 2px;
         }
 
         @media (max-width: 600px) {
@@ -170,7 +176,7 @@
             <button class="filter-btn" data-filter="sepia">Sepia</button>
             <button class="filter-btn" data-filter="invert">Invertiert</button>
         </div>
-        <div class="drag-drop-area" id="dragDropArea">
+        <div class="drag-drop-area" id="dragDropArea" tabindex="0" role="button" aria-label="Bild hochladen">
             <p>Ziehe dein Bild hierher oder klicke, um es auszuwählen</p>
         </div>
         <div class="avatar-selection">
@@ -195,7 +201,7 @@
 
         let currentFilter = 'none';
 
-        uploadBtn.addEventListener('click', () => {
+        function triggerUpload() {
             const input = document.createElement('input');
             input.type = 'file';
             input.accept = 'image/*';
@@ -204,6 +210,17 @@
                 handleFileUpload(file);
             };
             input.click();
+        }
+
+        uploadBtn.addEventListener('click', triggerUpload);
+
+        dragDropArea.addEventListener('click', triggerUpload);
+
+        dragDropArea.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                triggerUpload();
+            }
         });
 
         removeBtn.addEventListener('click', () => {
