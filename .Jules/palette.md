@@ -1,0 +1,3 @@
+## 2025-05-15 - Accessible Custom Interactive Elements
+**Learning:** In a vanilla JS environment, custom interactive elements (like the div-based drag-drop area or image-based avatar options) often lack keyboard accessibility by default. Users navigating via keyboard are locked out of these features if they only have click listeners.
+**Action:** Always add `tabindex="0"`, `role="button"`, and a `keydown` listener for 'Enter' and 'Space' (with `preventDefault` for Space) to any custom element that acts as a button. Complement this with a global `:focus-visible` outline to ensure visual feedback.
